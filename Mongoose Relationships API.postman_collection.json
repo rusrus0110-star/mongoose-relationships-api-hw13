@@ -1,0 +1,324 @@
+{
+  "info": {
+    "_postman_id": "13a6446b-b461-450a-b384-e2c3d029a7fe",
+    "name": "Mongoose Relationships API",
+    "description": "Collection for testing Homework 13 Express API with Mongoose relationships.\n\nIncludes:\n\n- Publisher and Magazine one-to-many relationship\n    \n- Tag and Article many-to-many relationship\n    \n- populate examples",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54594403"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Create Publisher",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Tech Media Group\",\r\n  \"location\": \"Berlin\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/publishers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "publishers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Publishers",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/publishers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "publishers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Magazine",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Web Development Monthly\",\r\n  \"issueNumber\": 1,\r\n  \"publisher\": \"{{publisherId}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/magazines",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "magazines"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Magazines With Publisher",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/magazines",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "magazines"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Publisher Magazines",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/publishers/{{publisherId}}/magazines",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "publishers",
+            "{{publisherId}}",
+            "magazines"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Tag 1",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"JavaScript\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tags",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tags"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Tag 2",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"MongoDB_13\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tags",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tags"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Tags",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tags",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tags"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Article",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Working with Mongoose Relationships\",\r\n  \"content\": \"This article explains how to create relationships between MongoDB documents using Mongoose.\",\r\n  \"tags\": [\r\n    \"{{tagId1}}\",\r\n    \"{{tagId2}}\"\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/articles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "articles"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Articles With Tags",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Working with Mongoose Relationships\",\r\n  \"content\": \"This article explains how to create relationships between MongoDB documents using Mongoose.\",\r\n  \"tags\": [\r\n    \"{{tagId1}}\",\r\n    \"{{tagId2}}\"\r\n  ]\r\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/articles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "articles"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Tags With Articles",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Working with Mongoose Relationships\",\r\n  \"content\": \"This article explains how to create relationships between MongoDB documents using Mongoose.\",\r\n  \"tags\": [\r\n    \"{{tagId1}}\",\r\n    \"{{tagId2}}\"\r\n  ]\r\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tags",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tags"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
